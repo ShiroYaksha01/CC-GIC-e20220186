@@ -1,13 +1,9 @@
 # Cloud Lab 5 Submission — AWS Database Lab
 
-Copy this template to `cc-lab-YOUR_ID/lab5/README.md` in your student repository. Follow [the lab instructions](lab5-instruction.md) and save your screenshots in `lab5/images/` with the file names below. This report is the single document that holds all your screenshots. Each heading labels the screenshot under it.
-
-- **Student name:**
-- **Student ID:**
-- **Learner Lab user name:**
+- **Student name:** TEK Chansetha
+- **Student ID:** e20220186
+- **Learner Lab user name:** voclabs/user5623404=TEK_CHANSETHA
 - **Date completed:**
-
-Make sure resource names, statuses and endpoints are readable in every screenshot. Never show your database passwords or the AWS access key, secret key or session token.
 
 ---
 
@@ -78,14 +74,24 @@ Screenshots of any error messages you met, and what you did about them.
 ## Questions
 
 1. Signup writes to the Aurora **writer** endpoint and login reads from the **reader** endpoint. Your cluster has no Aurora Replica. Which instance answers the reader endpoint, and why does the application still work?
+    - Since the Aurora cluster has no Aurora Replica, the reader endpoint connects to the writer instance. The application still works because the writer instance supports both read and write operations, allowing users to sign up and log in successfully using the same database instance.
+
 2. A post is split between the `user_post` table in RDS and the `posts` table in DynamoDB. What does each one store, and how does `/get_posts` join them?
+    - The `user_post` table in RDS stores the post ID and username, while the `posts` table in DynamoDB stores the post ID, title, content, and optional media URL. The `/get_posts` endpoint retrieves data from RDS and uses the matching post ID to fetch details from DynamoDB, combining them into a complete post returned to the frontend.
+
 3. The post ID is the username followed by the time (`%H:%M:%S`). What happens if the same user publishes two posts in the same second, or on two different days at the same time?
+    - Both posts will have the same ID because the time format `%H:%M:%S` does not include the date or milliseconds. This causes a duplicate primary key error in RDS, preventing the second post from being created. Using a UUID or a full timestamp with microseconds would help prevent this issue.
+
 4. Why does the post content go into DynamoDB instead of a SQL table, according to the lab's database design?
+    - Post content is stored in DynamoDB because different posts may contain different fields, such as optional media attachments. DynamoDB provides a flexible schema, allowing posts with varying structures to be stored without requiring every post to have the same fields, unlike a traditional SQL table.
+
 5. The `users` table stores the password exactly as the user typed it, and the S3 bucket allows anyone to read its objects. Name one risk of each choice.
+    - Storing passwords in plain text risks exposing users' actual passwords if the database is compromised. Allowing public read access to the S3 bucket risks exposing private or sensitive media files to unauthorized users.
+
 
 ## Clean up
 
-- [ ] EC2 instance terminated and `aws-database-options-security-group` deleted.
-- [ ] RDS instance `aws-dbo-sql` and Aurora cluster `aws-dbo-aurora` deleted.
-- [ ] S3 bucket emptied and deleted.
-- [ ] DynamoDB table `posts` deleted.
+- [x] EC2 instance terminated and `aws-database-options-security-group` deleted.
+- [x] RDS instance `aws-dbo-sql` and Aurora cluster `aws-dbo-aurora` deleted.
+- [x] S3 bucket emptied and deleted.
+- [x] DynamoDB table `posts` deleted.
