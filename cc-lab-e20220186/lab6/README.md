@@ -1,12 +1,10 @@
 # Cloud Lab 6 Submission — S3 Events with AWS Lambda
 
-Copy this template to `cc-lab-YOUR_ID/lab6/README.md` in your own repository. Follow [the instructions](lab6-instruction.md). Put your screenshots in `lab6/images/` and your function code in `lab6/lambda_function.py`.
-
-- **Student name:**
-- **Student ID:**
-- **Learner Lab user name:**
-- **Bucket name:**
-- **Date completed:**
+- **Student name:** TEK Chansetha
+- **Student ID:** e20220186
+- **Learner Lab user name:** voclabs/user5623404=TEK_CHANSETHA
+- **Bucket name:** my-bucket-856616064451
+- **Date completed:** 12/12/2026
 
 ---
 
